@@ -1,6 +1,6 @@
 # Orchestrator Wiki
 
-Welcome to the Orchestrator wiki! This is a GitHub template for orchestrating multiple Claude Code instances working in parallel on software development projects.
+Welcome to the Orchestrator wiki! This template creates an AI Orchestrator - a Claude Code instance that manages multiple AI workers to build your software projects.
 
 ## Quick Links
 
