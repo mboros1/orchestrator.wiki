@@ -18,47 +18,56 @@ The Orchestrator workflow uses GitHub Pull Requests as the central communication
 
 ## Orchestrator Workflow
 
-### 1. Create Feature Branch
+### Using MCP Tools (Recommended)
 
 ```bash
-cd your-project-repo
-git checkout main
-git pull origin main
-git checkout -b feature/user-authentication
-git push -u origin feature/user-authentication
-```
+# 1. Create worker workspace
+create_worker(
+  workerName: "worker_1",
+  projectRepo: "https://github.com/yourorg/project"
+)
 
-### 2. Prepare Worker Environment
+# 2. Set up feature branch
+setup_branch(
+  branchName: "feature/user-authentication",
+  baseBranch: "main"
+)
 
-```bash
-# Copy templates
-cp ~/orchestrator/ONBOARDING_TEMPLATE.md ./ONBOARDING.md
-cp -r ~/orchestrator/assistant ./
-cp ~/orchestrator/template_CLAUDE.md ./CLAUDE.md
+# 3. Copy and fill templates
+copy_templates()
+fill_templates(
+  projectInfo: {
+    branchName: "feature/user-authentication",
+    workerName: "worker_1",
+    repoUrl: "https://github.com/yourorg/project",
+    buildCommands: "npm install\nnpm test\nnpm run dev"
+  }
+)
 
-# Customize ONBOARDING.md
-vim ONBOARDING.md
-# Add:
-# - Branch: feature/user-authentication
-# - Repo: https://github.com/yourorg/project
-# - Setup: npm install, npm run dev
-# - Context: "We use Express.js with PostgreSQL"
+# 4. Validate templates
+validate_templates()
+# ✅ All templates validated successfully
 
-# Customize CLAUDE.md  
-vim CLAUDE.md
-# Add:
-# - Project patterns
-# - Existing auth approach (if any)
-# - Database schema
-# - Testing approach
-```
-
-### 3. Commit Worker Files
-
-```bash
-git add ONBOARDING.md assistant/ CLAUDE.md
+# 5. Commit worker files
+git add ONBOARDING.md ASSIGNMENT.md assistant/
 git commit -m "Add worker setup files for authentication feature"
 git push
+```
+
+### Manual Workflow (Alternative)
+
+```bash
+# 1. Create feature branch
+cd your-project-repo
+git checkout -b feature/user-authentication
+git push -u origin feature/user-authentication
+
+# 2. Copy templates manually
+cp ~/orchestrator/ONBOARDING_TEMPLATE.md ./ONBOARDING.md
+cp -r ~/orchestrator/assistant ./
+
+# 3. Replace all __ORCH_*__ placeholders manually
+# See TEMPLATE_MANIFEST.md for complete list
 ```
 
 ### 4. Create Assignment PR

@@ -7,6 +7,7 @@ This guide walks you through setting up Orchestrator for your project.
 - Git installed and configured
 - GitHub CLI (`gh`) installed and authenticated  
 - Access to Claude Code
+- Node.js (for MCP server)
 - A project repository to orchestrate
 
 ## Step 1: Create Your Orchestrator
@@ -50,7 +51,25 @@ Fill in the template with your project details:
 - Development commands
 - Testing approach
 
-## Step 3: Configure Templates
+## Step 3: Set Up MCP Server (Recommended)
+
+The MCP server provides specialized tools for efficient worker management:
+
+```bash
+cd mcp-server
+npm install
+npm run build
+cd ..
+```
+
+## Step 4: Configure Templates
+
+### Template System v1.2
+All templates use `__ORCH_*__` placeholders that are automatically filled:
+- `__ORCH_BRANCH_NAME__` - Feature branch name
+- `__ORCH_WORKER_NAME__` - Worker identifier  
+- `__ORCH_PR_URL__` - Pull request URL
+- See `TEMPLATE_MANIFEST.md` for complete list
 
 ### ASSIGNMENT_TEMPLATE.md
 Add sections specific to your workflow:
@@ -60,11 +79,9 @@ Add sections specific to your workflow:
 - Security considerations
 
 ### ONBOARDING_TEMPLATE.md  
-Update with your project's:
-- Setup commands (`npm install`, `pip install`, etc.)
-- Environment variables
-- Development server commands
-- Test running instructions
+Update placeholders:
+- `__ORCH_BUILD_COMMANDS__` - Your project's build/test commands
+- Add custom sections at `<!-- ORCHESTRATOR:APPEND:* -->` markers
 
 ### template_CLAUDE.md
 Customize the starter knowledge base:
@@ -72,8 +89,29 @@ Customize the starter knowledge base:
 - Include architectural patterns
 - Note important conventions
 
-## Step 4: Initialize First Worker
+## Step 5: Launch Orchestrator
 
+### With MCP Tools (Recommended)
+```bash
+claude --mcp-config mcp-config.json
+```
+
+### Without MCP Tools
+```bash
+claude
+```
+
+## Step 6: Initialize First Worker
+
+### Using MCP Tools
+The orchestrator will use:
+1. `create_worker` - Set up workspace and clone project
+2. `setup_branch` - Create feature branch
+3. `copy_templates` - Copy templates to worker
+4. `fill_templates` - Automatically fill placeholders
+5. `validate_templates` - Ensure no missing placeholders
+
+### Manual Setup
 ```bash
 # Create workspace directory
 mkdir -p project_workspace/worker_1

@@ -10,6 +10,9 @@ Technical details of how Orchestrator manages parallel AI development.
 │  ┌──────────┐  ┌───────────┐  ┌──────────────┐ │
 │  │ CLAUDE.md│  │ Templates │  │  assistant/  │ │
 │  └──────────┘  └───────────┘  └──────────────┘ │
+│  ┌──────────────────────────────────────────┐   │
+│  │         MCP Server (7 tools)             │   │
+│  └──────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────┘
                        │
                        ▼
@@ -137,6 +140,27 @@ project/
 └── private/alice/auth/         # Private branch  
     └── CLAUDE.md              # Alice's growing knowledge
 ```
+
+## MCP Server Architecture
+
+The orchestrator uses Model Context Protocol (MCP) for efficient operations:
+
+### Available Tools
+1. **create_worker** - Workspace setup and project cloning
+2. **setup_branch** - Feature branch management
+3. **copy_templates** - Template distribution
+4. **fill_templates** - Automated placeholder replacement
+5. **validate_templates** - Placeholder validation
+6. **manage_private_branch** - Private branch operations (create/backup)
+7. **activate_mode** - Communication mode switching (sharp/absolute)
+
+### Template System v1.2
+
+Templates use distinctive placeholders (`__ORCH_*__`) that are:
+- Easy to identify programmatically
+- Validated automatically
+- Filled with project-specific values
+- Documented in TEMPLATE_MANIFEST.md
 
 ## Implementation Details
 

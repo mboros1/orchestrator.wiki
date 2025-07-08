@@ -30,9 +30,19 @@ All communication happens through GitHub Pull Requests, providing clear audit tr
 ### 🧠 Knowledge Building
 Workers maintain private branches with their CLAUDE.md files, accumulating expertise across assignments.
 
+### ✅ Automated Template System
+Version 1.2 templates with automatic validation and filling of placeholders to prevent setup errors.
+
+### 🛠️ MCP Tools
+Seven specialized tools for efficient worker management:
+- Worker creation and setup
+- Template validation and customization
+- Private branch management
+- Communication mode switching
+
 ### 💬 Communication Modes
 - **Sharp Mode** - Direct feedback and critical thinking for conversations
-- **Absolute Mode** - Concise, stripped-down documentation writing
+- **Absolute Mode** - Formal writing for documentation, PRs, and issues
 
 ## Getting Started
 
